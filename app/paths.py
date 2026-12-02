@@ -5,7 +5,17 @@ from pathlib import Path
 
 APP_DIR_NAME = "TrenerBlackjack"
 ROOT = Path(__file__).resolve().parents[1]
-UI_DIR = ROOT / "ui"
+
+
+def resource_root() -> Path:
+    """Katalog zasobów: w exe (PyInstaller) sys._MEIPASS, w źródłach katalog repo."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return ROOT
+
+
+UI_DIR = resource_root() / "ui"
+TABLES_DIR = resource_root() / "app" / "strategy" / "tables"
 
 
 def data_dir() -> Path:

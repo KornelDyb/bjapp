@@ -109,7 +109,7 @@ Cała logika w Pythonie i testowana; frontend tylko wyświetla i wysyła akcje p
 **Otwarte pytania:**
 - [x] BJ-02: zasady europejskie z PRD; przy BJ krupiera tracisz wszystko (decyzja 10.11)
 - [x] BJ-03: „dlaczego” = jedno zdanie + rozwijane EV wszystkich ruchów (decyzja 10.11)
-- [ ] BJ-07: od ilu rozdań pokazywać mapę błędów (propozycja: 50)?
+- [x] BJ-07: mapa błędów od pierwszego błędu strategii, nieinwazyjnie (decyzja 02.12)
 
 ## Decision log
 | Data | Decyzja | Dlaczego |
@@ -124,8 +124,11 @@ Cała logika w Pythonie i testowana; frontend tylko wyświetla i wysyła akcje p
 | 10.11.2026 | Ścieżka danych: `%APPDATA%\TrenerBlackjack` na Windows, `~/.local/share/TrenerBlackjack` gdzie indziej, nadpisywalna `TRENER_BJ_DATA_DIR` | Testy i budowa w chmurze; decyzja Claude'a (techniczna) |
 | 10.11.2026 | Repo: `KornelDyb/bjapp` zamiast `trener-blackjack` | Wybór użytkownika (repo już założone) |
 | 10.11.2026 | Domyślne zasady europejskie; przy BJ krupiera (ENHC) tracisz wszystkie stawki, także dopłaty | Wybór użytkownika; ostrożniejsza strategia (np. 11 vs 10 bez podwojenia) |
-| 10.11.2026 | **Zmiana:** tabele strategii (JSON) wyliczone dokładnym solverem dla 6 talii (`tools/build_strategy.py`), nie przepisane; walidacja: kanoniczna tabela US komórka po komórce + symulacja na silniku | wizardofodds.com zablokowany w sieci sesji; model nieskończonej talii odbiegał od tabel 6-taliowych (A,2 vs 5), dokładny solver się zgadza; EV w każdej komórce posłuży do „dlaczego”. Decyzja Claude'a — do potwierdzenia |
+| 10.11.2026 | **Zmiana:** tabele strategii (JSON) wyliczone dokładnym solverem dla 6 talii (`tools/build_strategy.py`), nie przepisane; walidacja: kanoniczna tabela US komórka po komórce + symulacja na silniku | wizardofodds.com zablokowany w sieci sesji; model nieskończonej talii odbiegał od tabel 6-taliowych (A,2 vs 5), dokładny solver się zgadza; EV w każdej komórce posłuży do „dlaczego”. Potwierdzone przez Kornela 02.12 |
 | 10.11.2026 | „Dlaczego” po decyzji: zdanie + rozwijane EV ruchów i koszt błędu | Wybór użytkownika; liczby z tabel solvera |
 | 10.11.2026 | Poddanie zostaje jako Tak/Nie (bez osobnego early surrender) | Wybór użytkownika; w ENHC poddanie działa jak early (pół stawki niezależnie od BJ krupiera) |
 | 10.11.2026 | Liczenie Hi-Lo wbudowane w stół (ukryty licznik + pytania przed stawką, przełącznik „pokaż”); BJ-05 przed BJ-04 | Wybór użytkownika: przy stole ćwiczymy strategię i liczenie naraz |
 | 10.11.2026 | Wszystkie akcje stale widoczne na pasku (nieaktywne wyszarzone), każdy skrót ma przycisk | Prośba użytkownika |
+| 02.12.2026 | BJ-09 (.exe + instalator) przed BJ-04; build w GitHub Actions na Windows, instalacja bez admina | Użytkownik chce testować na PC; łatwa instalacja |
+| 02.12.2026 | Mapa błędów widoczna od pierwszego błędu, nieinwazyjna | Wybór użytkownika |
+| 02.12.2026 | Repo zostaje publiczne | Wybór użytkownika |

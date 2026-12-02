@@ -2,11 +2,11 @@
 dokładnym solverem dla 6 talii (app/strategy/finite.py). EV w jednostkach stawki początkowej."""
 import json
 from functools import lru_cache
-from pathlib import Path
 
 from app.engine.rules import Rules
+from app.paths import TABLES_DIR
 
-TABLES = Path(__file__).with_name("tables")
+TABLES = TABLES_DIR
 UPCARDS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "A"]
 PAIR_ROWS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "A"]
 

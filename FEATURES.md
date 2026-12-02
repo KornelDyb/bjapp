@@ -75,7 +75,7 @@ Testy: tests/test_table.py, tests/strategy/test_explain.py, tests/test_ui_e2e.py
 Status: ⬜ todo · Typ: UI · Zależy od: BJ-02
 
 ## BJ-05 Liczenie Hi-Lo (przy stole)
-Status: 👀 czeka na akceptację (przesunięte przed BJ-04 — decyzja 10.11)
+Status: ✅ gotowe (Kornel przetestuje na PC po instalacji — 02.12)
 Typ: logika + UI
 Zależy od: BJ-03
 Kryteria akceptacji:
@@ -99,12 +99,24 @@ Założenie do weryfikacji: bet ramp 1/2/4/8.
 
 ## BJ-07 Statystyki
 Status: ⬜ todo · Typ: UI · Zależy od: BJ-03
-Otwarte pytania: od ilu rozdań mapa błędów (propozycja 50)?
+Decyzja 02.12: mapa błędów od pierwszego błędu strategii, nieinwazyjna (bez wyskakujących okien).
 
 ## BJ-08 Symulacja budżetu
 Status: ⬜ todo · Typ: logika + UI · Zależy od: BJ-02, BJ-06, BJ-07
 Założenie do weryfikacji: „Twój styl” = ostatnie 500 decyzji + mapa błędów.
 
-## BJ-09 Paczka .exe
-Status: ⬜ todo · Typ: integracja · Zależy od: wszystkie
-Uwaga: budowa .exe wymaga Windowsa (PyInstaller nie robi cross-compile) — krok wykonywany na PC.
+## BJ-09 Paczka .exe + instalator
+Status: 🟨 zbudowane — czeka na build w CI i test instalatora na PC (przesunięte przed BJ-04 — decyzja 02.12)
+Typ: integracja
+Zależy od: F-00 (kolejne feature'y trafiają do nowych wersji instalatora)
+Kryteria akceptacji:
+- [x] Ikona aplikacji (.ico, 16–256 px) w stylu Midnight glass
+- [x] PyInstaller (onedir — szybki start) z UI, tabelami strategii i ikoną; ścieżki zasobów działają po spakowaniu
+- [x] `TrenerBlackjacka.exe --selftest`: ładuje UI, tabele, bazę w katalogu tymczasowym, rozgrywa rundę; kod wyjścia 0 — bez otwierania okna
+- [x] Instalator Inno Setup: bez uprawnień administratora (instalacja dla użytkownika), skrót na pulpicie (opcja, domyślnie zaznaczona) i w menu Start, uruchom po instalacji, deinstalator w „Aplikacje”; aktualizacja = instalacja nowej wersji na starą (dane w %APPDATA% zostają)
+- [x] GitHub Actions (windows-latest): testy pytest na Windowsie → build → selftest → instalator → artefakt; tag `v*` → GitHub Release z instalatorem i wersją przenośną (.zip)
+- [x] Błąd przy starcie (bez konsoli) trafia do app.log i komunikatu w oknie
+- [x] README: jak pobrać i zainstalować, ostrzeżenie SmartScreen („Więcej informacji → Uruchom mimo to”), WebView2
+Otwarte pytania: brak
+Testy: tests/test_packaging.py + selftest w CI
+

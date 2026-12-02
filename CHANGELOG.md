@@ -14,3 +14,7 @@
 - BJ-03 Stół z korektą na żywo → 👀: żetony stawki, animowane rozdanie/flip, ✅/❌ + błysk + zdanie „dlaczego” + rozwijane EV (3 miejsca przy bliskich wartościach) i koszt błędu, skróty H/S/D/P/R/Spacja, baner wyniku, statystyki sesji, zapis sesji/rozdań/decyzji do SQLite. Frontend podzielony na api.js / table.js / app.js. Testy: 121 passed.
 - Zmiana (Kornel 10.11): BJ-03 ✅ (mechanika ENHC potwierdzona). Liczenie Hi-Lo ma być przy stole: BJ-05 rozszerzony i przesunięty przed BJ-04; licznik ukryty + pytania przed stawką co N rozdań.
 - BJ-05 Liczenie Hi-Lo → 👀: running/true count z buta, pytanie przed stawką co N rozdań (domyślnie 3), ocena (RC dokładnie, TC ±0,5), zapis count_checks i TC na starcie rozdania, przełącznik licznika, info o tasowaniu, ekran Liczenie, ustawienia liczenia. Pasek akcji zawsze widoczny (prośba Kornela). Poprawka: stan rozdania odtwarzany po przeładowaniu strony. Testy: 144 passed.
+
+## 2026-12-02
+- Decyzje Kornela: BJ-05 ✅ (test na PC po instalacji); solver jako źródło strategii potwierdzony; mapa błędów (BJ-07) od pierwszego błędu, nieinwazyjnie; repo publiczne; BJ-09 (.exe + instalator) teraz, przed BJ-04.
+- BJ-09: PyInstaller onedir + `--selftest`, ikona, instalator Inno Setup (bez admina, skrót na pulpicie), GitHub Actions na Windows → artefakt / Release. Wersja 0.5.0.

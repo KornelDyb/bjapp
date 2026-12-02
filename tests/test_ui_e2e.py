@@ -6,7 +6,10 @@ import pytest
 
 pw = pytest.importorskip("playwright.sync_api")
 
+from app import __version__  # noqa: E402
 from tools.dev_server import serve  # noqa: E402
+
+CONNECTED = f"text=Połączono · v{__version__}"
 
 
 def open_page(data_dir, monkeypatch, quiz_every):
@@ -39,7 +42,7 @@ def quiz_page(data_dir, monkeypatch):
 
 
 def test_starts_on_table_and_bridge_connects(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     assert page.locator('.nav-item[aria-current="page"]').get_attribute("data-screen") == "table"
     assert page.locator("h1").inner_text() == "Stół"
 
@@ -60,7 +63,7 @@ def test_inter_font_loaded(page):
 
 
 def test_settings_change_rule_saves_and_updates_table(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     page.click('[data-screen="settings"]')
     page.click('button[data-key="h17"][data-val="true"]')
     page.wait_for_selector("#saved:not([hidden])")
@@ -70,7 +73,7 @@ def test_settings_change_rule_saves_and_updates_table(page):
 
 
 def test_obo_option_only_without_hole_card(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     page.click('[data-screen="settings"]')
     page.wait_for_selector('[data-key="enhc_obo"]')
     page.click('button[data-key="hole_card"][data-val="\\"peek\\""]')
@@ -90,7 +93,7 @@ def play_until_feedback(page, key="s", max_rounds=8):
 
 
 def test_table_round_with_live_feedback(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     page.click('[data-bet="25"]')
     assert play_until_feedback(page)
     fb = page.inner_text("#feedback")
@@ -109,7 +112,7 @@ def test_table_round_with_live_feedback(page):
 
 
 def test_illegal_key_does_nothing(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     page.keyboard.press(" ")
     page.wait_for_selector("#controls [data-act]:not([disabled]), .banner")
     if page.locator('#controls [data-act="R"][disabled]').count():
@@ -127,7 +130,7 @@ def finish_round(page):
 
 
 def test_all_actions_always_on_screen(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     for k in "HSDPR":
         assert page.locator(f'#controls [data-act="{k}"]').count() == 1
     assert page.locator("#deal").is_enabled() and page.locator("#go-cheat").count() == 1
@@ -141,7 +144,7 @@ def test_all_actions_always_on_screen(page):
 
 def test_count_quiz_before_bet(quiz_page):
     page = quiz_page
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     for _ in range(4):  # rozegraj, aż padnie pytanie (po >= 5 kartach)
         page.keyboard.press(" ")
         if page.locator("#quiz:not([hidden])").count():
@@ -160,7 +163,7 @@ def test_count_quiz_before_bet(quiz_page):
 
 
 def test_toggle_live_count(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     assert page.locator("#count-live").is_hidden()
     page.click("#toggle-count")
     page.wait_for_selector("#count-live:not([hidden])")
@@ -170,7 +173,7 @@ def test_toggle_live_count(page):
 
 
 def test_reload_mid_round_restores_table(page):
-    page.wait_for_selector("text=Połączono · v0.1.0")
+    page.wait_for_selector(CONNECTED)
     for _ in range(6):
         page.keyboard.press(" ")
         page.wait_for_selector("#controls [data-act]:not([disabled]), .banner")
