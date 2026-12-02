@@ -177,3 +177,11 @@ def test_status_restores_round_in_progress(data_dir):
     t.new_round(10)
     st = t.status()["state"]
     assert st["phase"] == "player" and st["hands"][0]["total"] == 17
+
+
+def test_new_round_preloads_strategy_table(data_dir):
+    from app.strategy import solver
+    solver._load.cache_clear()
+    t, _ = make("T 6 6 T 8")
+    t.new_round(1)
+    assert solver._load.cache_info().currsize == 1  # pierwszy ruch nie czeka na wczytanie tabeli

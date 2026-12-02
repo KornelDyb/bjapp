@@ -10,6 +10,7 @@ from app.engine.game import Game
 from app.engine.rules import Rules
 from app.engine.shoe import Shoe
 from app.strategy.explain import feedback
+from app.strategy.solver import _load as load_strategy, table_key
 
 
 def default_shoe(rules: Rules) -> Shoe:
@@ -80,6 +81,7 @@ class TableSession:
         if rules != self.rules or self.game is None:
             self.rules = rules
             self.game = Game(rules, shoe=self.shoe_factory(rules))
+            load_strategy(table_key(rules))  # wczytaj tabelę teraz, żeby ocena ruchu była natychmiastowa
         tc_start = 0.0 if self.game.shoe.needs_shuffle() else self.count()["true"]
         state = self.game.start_round(bet)
         if state["shuffled"]:
